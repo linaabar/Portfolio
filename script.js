@@ -1,8 +1,3 @@
-/* =========================================================
-   Portfolio Lina Abarou : interactions
-   ========================================================= */
-
-/* ---------- Menu burger ---------- */
 const burger = document.querySelector('.burger');
 const nav = document.getElementById('menu');
 
@@ -24,7 +19,6 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') setMenu(false);
 });
 
-/* ---------- Lien actif dans le menu ---------- */
 const navLinks = [...nav.querySelectorAll('a')];
 const sections = navLinks
   .map(a => document.querySelector(a.getAttribute('href')))
@@ -40,8 +34,6 @@ const observer = new IntersectionObserver(entries => {
 }, { rootMargin: '-45% 0px -50% 0px' });
 
 sections.forEach(s => observer.observe(s));
-
-/* ---------- Filtrage des projets ---------- */
 const filters = document.querySelectorAll('.filter');
 const projects = document.querySelectorAll('.project');
 
@@ -56,7 +48,6 @@ filters.forEach(btn => {
   });
 });
 
-/* ---------- Copier l'adresse e-mail ---------- */
 const copyBtn = document.querySelector('.copy-btn');
 
 if (copyBtn) {
@@ -71,6 +62,4 @@ if (copyBtn) {
     setTimeout(() => { copyBtn.textContent = "Copier l'adresse"; }, 2500);
   });
 }
-
-/* ---------- Année du pied de page ---------- */
 document.getElementById('year').textContent = new Date().getFullYear();
